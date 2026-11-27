@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Smart<span>Track</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="#" class="active">▦ Dashboard</a>
+                <a href="#add-expense">＋ Add Expense</a>
+                <a href="#transactions">▤ Transactions</a>
+                <a href="#analytics">▥ Analytics</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Expense Tracker</p>
+                <small>Cloud Based Application</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your expense overview.</p>
+                </div>
+
+                <div class="profile">KT</div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹ 50,000</h2>
+                    <small>Monthly income</small>
+
+                    <button type="button" id="addIncomeBtn"
+                        class="primary-btn" style="margin-top: 15px;">
+                        + Add Income
+                    </button>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpenses">₹ 12,450</h2>
+                    <small>Your spending</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Remaining Balance</p>
+                    <h2 id="balance">₹ 37,550</h2>
+                    <small>Available balance</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Transactions</p>
+                    <h2 id="transactionCount">4</h2>
+                    <small>Total transactions</small>
+                </div>
+
+            </section>
+
+            <!-- Add Expense -->
+            <section class="content-card" id="add-expense">
+
+                <div class="section-heading">
+                    <h2>Add New Expense</h2>
+                    <p>Enter your expense details below.</p>
+                </div>
+
+                <form id="expenseForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="title">Expense Title</label>
+                            <input type="text" id="title"
+                                placeholder="e.g. Grocery Shopping" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount"
+                                placeholder="Enter amount"
+                                min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option>Food</option>
+                                <option>Travel</option>
+                                <option>Bills</option>
+                                <option>Shopping</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment">Payment Method</label>
+                            <select id="payment" required>
+                                <option value="">Select Payment</option>
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Debit Card</option>
+                                <option>Credit Card</option>
+                                <option>Net Banking</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        + Add Expense
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Analytics -->
+            <section class="analytics-grid" id="analytics">
+
+                <div class="content-card">
+                    <h2>Category-wise Spending</h2>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="content-card">
+                    <h2>Monthly Expenses</h2>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Transactions -->
+            <section class="content-card" id="transactions">
+
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+                    <p>Manage your expense records.</p>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="6">No transactions yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                © 2026 Smart Expense Tracker | Powered by AWS Cloud
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
